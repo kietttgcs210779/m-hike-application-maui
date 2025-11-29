@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="mHikeApplication.Views.HikeDetailPage"
+             BackgroundColor="{StaticResource BlackFit88}"
+             Title="Hike Details">
+
+    <Grid RowDefinitions="*, Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="20" Padding="20">
+
+                <Border x:Name="BorderCoverPhoto"
+                        StrokeShape="RoundRectangle 15"
+                        HeightRequest="250"
+                        StrokeThickness="0"
+                        BackgroundColor="{StaticResource Gray900}"
+                        IsVisible="False">
+                    <Image x:Name="ImageCover"
+                           Aspect="AspectFill"
+                           HorizontalOptions="Fill"
+                           VerticalOptions="Fill"/>
+                </Border>
+                
+                <VerticalStackLayout Spacing="5">
+                    <Label x:Name="LabelName" 
+                           TextColor="{StaticResource Primary}" 
+                           FontSize="28" 
+                           FontAttributes="Bold"/>
+                    
+                    <Label x:Name="LabelDate" 
+                           TextColor="{StaticResource Gray300}" 
+                           FontSize="14"/>
+                </VerticalStackLayout>
+
+                <Frame BackgroundColor="{StaticResource Gray900}" BorderColor="Transparent" CornerRadius="10" Padding="15">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="📍" FontSize="20"/>
+                        <Label x:Name="LabelLocation" TextColor="White" FontSize="16" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Frame Grid.Column="0" BackgroundColor="{StaticResource Gray900}" Padding="10" CornerRadius="10" BorderColor="Transparent">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="Length" TextColor="{StaticResource Gray400}" FontSize="10"/>
+                            <Label x:Name="LabelLength" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="1" BackgroundColor="{StaticResource Gray900}" Padding="10" CornerRadius="10" BorderColor="Transparent">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="Difficulty" TextColor="{StaticResource Gray400}" FontSize="10"/>
+                            <Label x:Name="LabelDifficulty" TextColor="{StaticResource Primary}" FontAttributes="Bold" FontSize="16"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="2" BackgroundColor="{StaticResource Gray900}" Padding="10" CornerRadius="10" BorderColor="Transparent">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="Parking" TextColor="{StaticResource Gray400}" FontSize="10"/>
+                            <Label x:Name="LabelParking" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Description" TextColor="{StaticResource Primary}" FontAttributes="Bold"/>
+                    <Label x:Name="LabelDescription" TextColor="{StaticResource Gray200}" FontSize="15" LineHeight="1.2"/>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" Padding="20" ColumnSpacing="15" BackgroundColor="{StaticResource Gray900}">
+            
+            <Button Grid.Column="0"
+                    Text="EDIT"
+                    Clicked="OnEditClicked"
+                    BackgroundColor="{StaticResource Gray600}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="20"/>
+
+            <Button Grid.Column="1"
+                    Text="DELETE"
+                    Clicked="OnDeleteClicked"
+                    BackgroundColor="#FF4444"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="20"/>
+        </Grid>
+    </Grid>
+</ContentPage>
+

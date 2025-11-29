@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:mHikeApplication.Models"
+             x:Class="mHikeApplication.MainPage"
+             BackgroundColor="{StaticResource BlackFit88}"
+             Title="M-Hike Dashboard" >
+
+    <Grid>
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto, *" Padding="20" RowSpacing="10">
+
+            <VerticalStackLayout Grid.Row="0" Spacing="2">
+                <Label Text="Welcome Back," TextColor="{StaticResource Gray300}" FontSize="14"/>
+                <Label Text="Hiker!" TextColor="{StaticResource Primary}" FontSize="28" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+
+            <Label Grid.Row="1" Text="Upcoming Adventures" 
+                   TextColor="{StaticResource White}" FontSize="18" FontAttributes="Bold" Margin="0,10,0,0"/>
+
+            <CollectionView x:Name="ColUpcoming" 
+                            Grid.Row="2" 
+                            HeightRequest="180"
+                            SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="15"/>
+                </CollectionView.ItemsLayout>
+                
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Hike">
+                        <Frame BackgroundColor="{StaticResource Gray950}" 
+                               BorderColor="{StaticResource Primary}"
+                               CornerRadius="20" 
+                               WidthRequest="280"
+                               HasShadow="True"
+                               Padding="15">
+
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHikeTapped" NumberOfTapsRequired="1"/>
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="*, Auto" RowDefinitions="*, Auto">
+                                <StackLayout Grid.Column="0" Grid.RowSpan="2" Spacing="5" VerticalOptions="Start">
+                                    <Label Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}" 
+                                           TextColor="{StaticResource Primary}" FontSize="12" FontAttributes="Bold"/>
+                                
+                                    <Label Text="{Binding Name}" 
+                                           TextColor="White" FontSize="16" FontAttributes="Bold" LineBreakMode="TailTruncation"/>
+                                
+                                    <Label Text="{Binding Location}" 
+                                           TextColor="{StaticResource Gray300}" FontSize="12" LineBreakMode="TailTruncation"/>
+                                
+                                    <Border StrokeShape="RoundRectangle 5" 
+                                            BackgroundColor="{StaticResource Gray600}" 
+                                            HorizontalOptions="Start" 
+                                            Padding="8,2"
+                                            Margin="0,10,0,0">
+                                        <Label Text="{Binding Difficulty}" TextColor="White" FontSize="10"/>
+                                    </Border>
+                                </StackLayout>
+
+                                <Border Grid.Column="1" 
+                                        Grid.Row="1"
+                                        StrokeShape="RoundRectangle 15"
+                                        StrokeThickness="0"
+                                        HeightRequest="80"
+                                        WidthRequest="120"
+                                        Margin="10,0,0,0"
+                                        BackgroundColor="{StaticResource Gray600}">
+                        
+                                    <Image Source="{Binding CoverPhotoPath}"
+                                           Aspect="AspectFill"
+                                           HorizontalOptions="Fill"
+                                           VerticalOptions="Fill"/>
+                                </Border>
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Grid.Row="3" Text="All Hikes" 
+                   TextColor="{StaticResource White}" FontSize="18" FontAttributes="Bold" Margin="0,10,0,0"/>
+
+            <CollectionView x:Name="ColAllHikes" 
+                            Grid.Row="4"
+                            SelectionMode="None">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+                
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Hike">
+                        <Frame BackgroundColor="{StaticResource Gray950}" CornerRadius="10" Padding="15" BorderColor="Transparent">
+
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHikeTapped" NumberOfTapsRequired="1"/>
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="*, Auto">
+                                <StackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Name}" TextColor="White" FontAttributes="Bold" FontSize="15"/>
+                                    <Label Text="{Binding Location}" TextColor="{StaticResource Gray400}" FontSize="12"/>
+                                    <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy}'}" TextColor="{StaticResource Primary}" FontSize="12"/>
+                                </StackLayout>
+                                
+                                <Label Grid.Column="1" Text="›" TextColor="{StaticResource Gray500}" FontSize="24" VerticalOptions="Center"/>
+                            </Grid>
+                        </Frame>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+
+        <Button Text="+"
+                Clicked="OnAddHikeClicked"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="{StaticResource BlackFit88}"
+                FontSize="32"
+                WidthRequest="60"
+                HeightRequest="60"
+                CornerRadius="30"
+                Margin="25"
+                HorizontalOptions="End"
+                VerticalOptions="End">
+            <Button.Shadow>
+                <Shadow Brush="Black" Offset="5,5" Opacity="0.5" />
+            </Button.Shadow>
+        </Button>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="mHikeApplication.Views.HikeEntryPage"
+             BackgroundColor="{StaticResource BlackFit88}"
+             Title="Trip Details">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+
+            <Label Text="Name of Hike *" TextColor="{StaticResource FitGreen}" />
+            <Entry x:Name="EnterName" Placeholder="Example: Fansipan Trail" BackgroundColor="Black" TextColor="White" />
+
+            <Label Text="Location *" TextColor="{StaticResource FitGreen}" />
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                <Entry Grid.Column="0" 
+                       x:Name="EnterLocation" 
+                       Placeholder="Example: Sapa, Lao Cai" 
+                       BackgroundColor="Black" 
+                       TextColor="White" />
+                
+                <Button Grid.Column="1" 
+                        Text="📍"
+                        Clicked="OnGetLocationClicked"
+                        BackgroundColor="{StaticResource Gray500}"
+                        TextColor="Black"
+                        WidthRequest="50"
+                        Padding="0"/>
+            </Grid>
+
+            <Label Text="Date of Hike *" TextColor="{StaticResource FitGreen}" />
+            <DatePicker x:Name="DatepickerDate" Format="dd/MM/yyyy" BackgroundColor="Black" TextColor="White" />
+
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Text="Parking Available?" TextColor="{StaticResource FitGreen}" VerticalOptions="Center"/>
+                <Switch x:Name="SwParking" Grid.Column="1" OnColor="{StaticResource Primary}" ThumbColor="White" />
+            </Grid>
+
+            <Label Text="Length (km) *" TextColor="{StaticResource FitGreen}" />
+            <Entry x:Name="EnterLength" Keyboard="Numeric" Placeholder="0.0" BackgroundColor="Black" TextColor="White" />
+
+            <Label Text="Difficulty Level *" TextColor="{StaticResource FitGreen}" />
+            <Picker x:Name="PickerDifficulty" Title="Select Level" BackgroundColor="Black" TextColor="White">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Easy</x:String>
+                        <x:String>Moderate</x:String>
+                        <x:String>Difficult</x:String>
+                        <x:String>Extreme</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label Text="Description" TextColor="{StaticResource FitGreen}" />
+            <Editor x:Name="EditDescription" Placeholder="Notes about the trip..." HeightRequest="100" BackgroundColor="Black" TextColor="White" />
+
+            <Label Text="Cover Photo (Optional)" TextColor="{StaticResource FitGreen}" />
+            
+            <Frame BackgroundColor="{StaticResource Gray900}" BorderColor="{StaticResource Gray600}" CornerRadius="10" Padding="0" HasShadow="False">
+                <Grid>
+                    <Image x:Name="ImageCover" 
+                           HeightRequest="200" 
+                           Aspect="AspectFill" 
+                           BackgroundColor="{StaticResource Gray600}"
+                           IsVisible="False"/>
+                    
+                    <Label x:Name="LabelNoImage" 
+                           Text="No image selected" 
+                           TextColor="{StaticResource Gray400}" 
+                           HorizontalOptions="Center" 
+                           VerticalOptions="Center"/>
+
+                    <Button x:Name="ButtonRemovePhoto"
+                            Text="✕"
+                            Clicked="OnRemovePhotoClicked"
+                            BackgroundColor="#CCFF4444"
+                            TextColor="White"
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            CornerRadius="20"
+                            HorizontalOptions="End"
+                            VerticalOptions="Start"
+                            Margin="10"
+                            IsVisible="False"/>
+                </Grid>
+            </Frame>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" 
+                        Text="Take Photo" 
+                        Clicked="OnTakePhotoClicked"
+                        BackgroundColor="{StaticResource Gray500}"
+                        TextColor="White"/>
+                
+                <Button Grid.Column="1" 
+                        Text="Pick Photo" 
+                        Clicked="OnPickPhotoClicked"
+                        BackgroundColor="{StaticResource Gray500}"
+                        TextColor="White"/>
+            </Grid>
+
+            <Button Text="SAVE"
+                    Clicked="OnSaveClicked"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="{StaticResource BlackFit88}"
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    Margin="0,20,0,0"/>
+            
+            <Button x:Name="BtnDelete"
+                    Text="DELETE"
+                    Clicked="OnDeleteClicked"
+                    BackgroundColor="#FF4444"
+                    TextColor="White"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    IsVisible="False"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
