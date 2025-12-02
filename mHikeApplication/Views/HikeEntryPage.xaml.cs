@@ -49,10 +49,12 @@ public partial class HikeEntryPage : ContentPage
         }
     }
 
+    //Handle get location
     private async void OnGetLocationClicked(object sender, EventArgs e)
     {
         try
         {
+            //Check Permissions
             var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
             if (status != PermissionStatus.Granted)
             {
@@ -64,6 +66,7 @@ public partial class HikeEntryPage : ContentPage
                 }
             }
 
+            //Get location
             var location = await Geolocation.GetLastKnownLocationAsync();
             if (location == null)
             {
@@ -73,6 +76,7 @@ public partial class HikeEntryPage : ContentPage
 
             if (location != null)
             {
+                //Reverse Geocoding
                 var placemarks = await Geocoding.GetPlacemarksAsync(location.Latitude, location.Longitude);
                 var placemark = placemarks?.FirstOrDefault();
 
@@ -160,6 +164,7 @@ public partial class HikeEntryPage : ContentPage
         }
     }
 
+    //Capturing and saving the image
     private async Task SaveAndShowImage(FileResult photo)
     {
         var newFile = Path.Combine(FileSystem.AppDataDirectory, $"{DateTime.Now.Ticks}.jpg");

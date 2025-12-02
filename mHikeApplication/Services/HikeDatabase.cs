@@ -18,18 +18,21 @@ namespace mHikeApplication.Services
             await _database.CreateTableAsync<Hike>();
         }
 
+        //Reading data
         public async Task<List<Hike>> GetHikesAsync()
         {
             await Init();
             return await _database.Table<Hike>().ToListAsync();
         }
 
+        //Get data hike by id
         public async Task<Hike> GetHikeAsync(int id)
         {
             await Init();
             return await _database.Table<Hike>().Where(i => i.Id == id).FirstOrDefaultAsync();
         }
 
+        //Save when create/edit the hike
         public async Task<int> SaveHikeAsync(Hike hike)
         {
             await Init();
@@ -43,6 +46,7 @@ namespace mHikeApplication.Services
             }
         }
 
+        //Delete the hike
         public async Task<int> DeleteHikeAsync(Hike hike)
         {
             await Init();

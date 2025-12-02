@@ -44,7 +44,7 @@
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type x:String}">
                         <x:String>Easy</x:String>
-                        <x:String>Moderate</x:String>
+                        <x:String>Normal</x:String>
                         <x:String>Difficult</x:String>
                         <x:String>Extreme</x:String>
                     </x:Array>
